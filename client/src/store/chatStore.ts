@@ -54,36 +54,55 @@ export const useChatStore = create<ChatState>((set) => ({
   setView: (view) => set({ view }),
   setUsername: (username) => set({ username }),
   setRooms: (rooms) => set({ rooms }),
+
   addRoom: (room) =>
-    set((state) => ({
-      rooms: [room, ...state.rooms.filter((r) => r.id !== room.id)],
+    set((state: ChatState) => ({
+      rooms: [room, ...state.rooms.filter((r: Room) => r.id !== room.id)],
     })),
+
   setActiveRoom: (room) => set({ activeRoom: room }),
+
   setMessages: (messages) => set({ messages }),
+
   addMessage: (message) =>
-    set((state) => ({
-      messages: state.messages.some((m) => m.id === message.id)
+    set((state: ChatState) => ({
+      messages: state.messages.some(
+        (m: Message) => m.id === message.id
+      )
         ? state.messages
         : [...state.messages, message],
     })),
+
   setOnlineUsers: (users) => set({ onlineUsers: users }),
+
   addTypingUser: (username) =>
-    set((state) => ({
+    set((state: ChatState) => ({
       typingUsers: state.typingUsers.includes(username)
         ? state.typingUsers
         : [...state.typingUsers, username],
     })),
+
   removeTypingUser: (username) =>
-    set((state) => ({
-      typingUsers: state.typingUsers.filter((u) => u !== username),
+    set((state: ChatState) => ({
+      typingUsers: state.typingUsers.filter(
+        (u: string) => u !== username
+      ),
     })),
+
   clearTypingUsers: () => set({ typingUsers: [] }),
+
   setConnected: (connected) => set({ isConnected: connected }),
+
   setLoadingRooms: (loading) => set({ isLoadingRooms: loading }),
+
   setLoadingMessages: (loading) => set({ isLoadingMessages: loading }),
+
   setJoining: (joining) => set({ isJoining: joining }),
+
   setError: (error) => set({ error }),
+
   setSidebarOpen: (open) => set({ sidebarOpen: open }),
+
   resetChat: () =>
     set({
       view: "lobby",
